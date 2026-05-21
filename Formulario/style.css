@@ -1,0 +1,207 @@
+/* Variables de Diseño global */
+:root {
+    --primary-color: #ff6600;
+    --primary-hover: #e05900;
+    --text-main: #333333;
+    --text-muted: #666666;
+    --bg-light: #ffffff;
+    --bg-body: #f9f9fb;
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.08);
+    --radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reseteo y Estilos Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Contenedor Principal */
+.form-container {
+    background-color: var(--bg-light);
+    width: 100%;
+    max-width: 680px;
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+}
+
+/* Encabezado */
+.form-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.form-header h1 {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.form-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+/* Control de Secciones (Interactividad) */
+.form-section {
+    display: none;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: var(--transition);
+}
+
+.form-section.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Estilos de Inputs y Cajas de Preguntas */
+.input-group {
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.required {
+    color: var(--primary-color);
+}
+
+input[type="text"], textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background-color: var(--bg-light);
+    transition: var(--transition);
+    outline: none;
+}
+
+input[type="text"]:focus, textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.15);
+}
+
+/* Cajas de preguntas modernas */
+.question-card {
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.question-card:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.question-title {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 14px;
+    color: var(--text-main);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Botones */
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(255, 102, 0, 0.2);
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(255, 102, 0, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Tarjeta de Mensaje Final */
+.success-card {
+    text-align: center;
+    padding: 20px 10px;
+}
+
+.success-icon {
+    width: 70px;
+    height: 70px;
+    background-color: rgba(255, 102, 0, 0.1);
+    color: var(--primary-color);
+    font-size: 2rem;
+    line-height: 70px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    font-weight: bold;
+}
+
+.success-card h2 {
+    font-size: 1.6rem;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.success-card p {
+    color: var(--text-muted);
+}
+
+/* Adaptabilidad para móviles (Responsive) */
+@media (max-width: 580px) {
+    .form-container {
+        padding: 24px 16px;
+    }
+    .form-header h1 {
+        font-size: 1.8rem;
+    }
+    .question-card {
+        padding: 16px;
+    }
+}

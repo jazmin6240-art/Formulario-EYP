@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Inducción - Formulario</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="form-container">
+        <header class="form-header">
+            <h1>Plan de Inducción</h1>
+            <p>Bienvenido(a) a nuestro equipo. Queremos conocer tu experiencia durante el proceso de inducción para seguir mejorando.</p>
+        </header>
+
+        <section id="welcome-section" class="form-section active">
+            <div class="input-group">
+                <label for="user-name">Nombre completo <span class="required">*</span></label>
+                <input type="text" id="user-name" placeholder="Ej. Juan Pérez" required>
+            </div>
+            <div class="input-group">
+                <label for="user-role">Cargo o área (opcional)</label>
+                <input type="text" id="user-role" placeholder="Ej. Analista de Procesos">
+            </div>
+            <button type="button" id="btn-start" class="btn-primary">Ingresar</button>
+        </section>
+
+        <form id="induction-form" class="form-section" action="#" method="POST">
+            
+            <input type="hidden" name="Nombre Completo" id="hidden-name">
+            <input type="hidden" name="Cargo o Área" id="hidden-role">
+
+            <div class="question-card">
+                <label for="q1" class="question-title">1. ¿Qué fue lo que más te gustó del proceso de inducción?</label>
+                <textarea id="q1" name="Pregunta 1 - Lo que más gustó" rows="4" placeholder="Escribe tu respuesta aquí..." required></textarea>
+            </div>
+
+            <div class="question-card">
+                <label for="q2" class="question-title">2. ¿La información brindada fue clara y fácil de entender?</label>
+                <textarea id="q2" name="Pregunta 2 - Claridad de información" rows="4" placeholder="Escribe tu respuesta aquí..." required></textarea>
+            </div>
+
+            <div class="question-card">
+                <label for="q3" class="question-title">3. ¿Qué tema consideras que debería explicarse con más profundidad?</label>
+                <textarea id="q3" name="Pregunta 3 - Tema a profundizar" rows="4" placeholder="Escribe tu respuesta aquí..." required></textarea>
+            </div>
+
+            <div class="question-card">
+                <label for="q4" class="question-title">4. ¿Cómo calificarías la atención y acompañamiento recibido?</label>
+                <textarea id="q4" name="Pregunta 4 - Calificación atención" rows="4" placeholder="Escribe tu respuesta aquí..." required></textarea>
+            </div>
+
+            <div class="question-card">
+                <label for="q5" class="question-title">5. ¿Te sentiste bienvenido(a) por el equipo de trabajo?</label>
+                <textarea id="q5" name="Pregunta 5 - Sentimiento de bienvenida" rows="4" placeholder="Escribe tu respuesta aquí..." required></textarea>
+            </div>
+
+            <div class="question-card">
+                <label for="q6" class="question-title">6. ¿Qué sugerencias darías para mejorar el proceso de inducción?</label>
+                <textarea id="q6" name="Pregunta 6 - Sugerencias de mejora" rows="4" placeholder="Escribe tu respuesta aquí..." required></textarea>
+            </div>
+
+            <button type="submit" id="btn-submit" class="btn-primary btn-submit">Enviar respuestas</button>
+        </form>
+
+        <section id="success-section" class="form-section success-card">
+            <div class="success-icon">✓</div>
+            <h2>Gracias por completar el formulario</h2>
+            <p>Tus respuestas fueron enviadas correctamente y nos ayudarán a mejorar el proceso de inducción.</p>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
